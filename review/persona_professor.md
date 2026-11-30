@@ -1,55 +1,53 @@
 # Professor review: economic accuracy and conceptual soundness
 
-Reviewer stance: microeconomics professor, principles and IO. I checked every slide, note and answer key in s01 to s12 against the source deck. Overall the adaptation is careful and most numbers are right. The problems are a handful of rules stated more broadly than they hold, two examples whose numbers quietly break the lesson, and some missing foundations.
+I checked every slide, note and answer key against the source. The adaptation is careful and the arithmetic is sound.
 
 ## 1. Statements that are wrong or misleading
 
-- **S03, "Supply cannot grow forever":** "supply flattens out at full capacity". With price on the vertical axis, supply becomes *vertical* at capacity. Students who learned "flat line = buyers react a lot" on the next slide will picture the opposite of the truth.
-- **S03, "A secret for sellers":** "If buyers do not care about the price, the seller is probably charging too little." This is only true for a seller with pricing power (the MR = P(1 - 1/|e|) result). It sits in the competitive-market session and contradicts that session's own Wrong line ("Sellers can pick any price they like"). Either qualify it or move it to S07.
-- **S03, network effects:** "why buyers care less about the price of a product everyone uses". For one user, switching alone is costly, so that user's demand is less price-sensitive. But total demand for a network product can be *more* sensitive, because a price rise that loses some users makes the product worse for everyone else. Put this in terms of lock-in for one user.
-- **S05, "Big can be cheaper" right after "40 costs more per pizza than 30":** these two slides seem to contradict each other unless the class is told the difference. Cost per pizza rises in the short run because the oven is fixed. Economies of scale are a long-run idea, where the oven can be changed. The rice-pack example is a quantity discount (S08), not a saving from making more.
-- **S06, ICan:** "the price ends up close to the cost of one more unit". Each seller makes cups until extra cost equals price, which is true. But the entry story on "Why can't the tea stalls get rich?" pushes price down to the lowest *cost per cup*. As written, students may read it as "cost sets price", which is just the cost-plus error turned around.
-- **S07, patent debate table:** "Some diseases are so rare that no one makes medicines at all" is listed as an argument AGAINST strict patents. In fact it shows that patent rewards are sometimes *too small*. Move it, or reword it as a limit of patents.
-- **S08, "When a bundle does NOT help":** "both people like the same thing more, so bundling adds nothing" gives the wrong rule. What matters is whether the same *person* values *both* items more. Counterexample: Chirag 120/90 and Divya 110/100 both prefer music, yet a bundle at 210 earns 420 against 400 when the apps are sold separately. The Takeaway ("If everyone ranks the products the same way") repeats the error.
-- **S08, ride apps and surge pricing:** this is mostly a price rising to balance demand and supply at peak times (S03), not sorting buyers. Early and late tickets also partly reflect seats filling up.
-- **S09, cigarette ad ban:** "Cigarette sales did not fall in the next few years" is too strong. The ban also ended the free anti-smoking adverts that TV stations had been required to show, which is a second reason the companies gained. Soften the claim and add this reason.
-- **S11, lemons:** the good phone is worth Rs 10,000 to both seller and buyer. With equal values, no trade creates any gain, so nothing is lost when good sellers leave. Buyers must value phones more than sellers do.
-- **S11, Prius/Civic:** "One big reason: it could not send a signal". This is plausible, but the Prius also got better fuel economy and had much more marketing behind it. Say "one likely reason".
-- **S11, Spence:** the 2001 Nobel was shared by Akerlof, Spence *and* Stiglitz. Also, Andersson's widowbird experiment shows that females prefer long tails. It does not on its own prove the handicap idea.
-- **S12, Puzzle 2:** the Rs 269 to about Rs 12 per GB figures match TRAI. But the answer dismisses the students' guess ("technology got cheaper") when cheaper 4G and phones also mattered. The price war also ended with rivals leaving and merging, which is a nice link to S9.
-- **S12, Mixed review A:** cinema popcorn is better explained as a two-part price (ticket plus snacks) or as being stuck once inside than as plain monopoly. Accept either answer.
-- **S07, monopoly "can choose the price":** this is fine, as long as the slide adds that the seller picks a price *or* an amount, never both.
+- **S03, "Supply cannot grow forever":** "supply flattens out at full capacity". With price on the vertical axis, supply becomes *vertical* at capacity. This clashes with "flat line = buyers react a lot" two slides later.
+- **S03, "A secret for sellers":** "If buyers do not care about the price, the seller is probably charging too little." True only for a seller with pricing power (MR = P(1 - 1/|e|)). In this session it contradicts the Wrong line "Sellers can pick any price they like".
+- **S03, network effects:** "why buyers care less about the price of a product everyone uses". One locked-in user is less sensitive, but market demand can be *more* sensitive: losing some users makes the product worse for the rest. Frame it as one user's lock-in.
+- **S05, "Big can be cheaper" right after "40 costs more per pizza than 30":** these look contradictory. The rise is short run (fixed oven); scale economies are long run. The rice-pack example is a quantity discount (S08), not scale.
+- **S06, ICan:** "the price ends up close to the cost of one more unit". True for each seller's quantity, but entry drives price to the lowest *cost per cup*. Students may read "cost sets price", the cost-plus error reversed.
+- **S07, "It can choose the price":** add "a price *or* an amount, not both".
+- **S07, patent debate table:** "Some diseases are so rare that no one makes medicines at all" is listed as an argument AGAINST strict patents. It actually shows patent rewards can be *too small*.
+- **S08, "When a bundle does NOT help":** "both people like the same thing more, so bundling adds nothing" is the wrong rule; what matters is that Divya values *both* more. Counterexample: Chirag 120/90, Divya 110/100: bundle 420 vs 400 separately. The Takeaway repeats the error.
+- **S08, ride apps and surge pricing:** mostly peak demand meeting limited supply (S03), not sorting. Late tickets also reflect seats filling up.
+- **S09, cigarette ad ban:** "Cigarette sales did not fall in the next few years" is too strong. The ban also ended the free anti-smoking adverts TV had to carry, a second reason firms gained.
+- **S11, lemons:** the good phone is worth Rs 10,000 to both seller and buyer. Then trade creates no gain and nothing is lost when good sellers leave. Buyers must value phones more than sellers.
+- **S11, Prius/Civic:** "One big reason: it could not send a signal". The Prius also had better fuel economy and heavier marketing.
+- **S11, Spence:** the 2001 Nobel was shared by Akerlof, Spence *and* Stiglitz. Andersson shows female preference, not the handicap mechanism itself.
+- **S12, Puzzle 2:** the Rs 269 to about Rs 12 per GB figures match TRAI. But cheaper 4G also mattered, and the price war ended in exits and mergers.
+- **S12, Mixed review A:** popcorn is as much a two-part price (ticket plus snacks) as a monopoly; accept both.
 
 ## 2. Terminology
 
-- "Extra satisfaction / extra output / extra cost / extra money" is good plain language, but "marginal" appears only in Say notes for S05 and S07. Introduce "marginal = one more" in S02 and repeat it in S04, S05 and S07 so students see one idea running through the course.
-- "Sellers' extra gain" (producer surplus) is not profit, because fixed costs are left out. Say so once.
-- "Zero profit" needs the terms **normal profit** and **economic profit**. The glossary defines profit as "Money left after paying all costs" and does not say these include the owner's opportunity cost.
-- "Price sensitivity": good. Add a caveat that a steep line is only a rough guide, because sensitivity changes along a straight line.
-- "Bad cost per pizza" vs "average cost": fine, but use "average cost" at least once to match the S04 run-rate lesson.
+- "Extra satisfaction / output / cost / money" is good, but "marginal" appears only in S05 and S07 notes. Introduce "marginal = one more" in S02 and reuse it in S04, S05, S07
+- "Sellers' extra gain" is not profit (fixed costs are ignored). Say so once.
+- "Zero profit" needs the terms **normal profit** and **economic profit**. The glossary's "Money left after paying all costs" should add "including the owner's time".
+- "Price sensitivity": good. Note steepness is only a rough guide.
 
 ## 3. Sequencing and missing foundations
 
-- S01 Quick check Q3 uses the sellers' line two sessions before supply is taught. Swap it for a demand example.
-- The course has no list of **what shifts demand** (income, tastes, prices of partners and rivals, number of buyers, expectations) and no normal vs inferior goods. S02 and S03 should name them.
-- **Incentives**, **specialisation and gains from trade**, and **factors of production** (land, labour, capital, enterprise) never appear. One S01 slide on trade ("you bake, I stitch, we both gain") would also support the tariff slide.
-- Normal profit should be introduced in S05, next to opportunity cost, *before* S06 relies on it.
-- Units are inconsistent: a slice sells for Rs 40 to 50 (S02, S06), while a whole pizza sells for Rs 45 (S05). Use one unit throughout.
+- S01 Quick check Q3 uses the sellers' line two sessions before supply is taught.
+- No list of **demand shifters** (income, tastes, related prices, number of buyers, expectations); no normal vs inferior goods.
+- **Incentives**, **specialisation and gains from trade**, and **factors of production** (land, labour, capital, enterprise) never appear. Add one S01 trade slide ("you bake, I stitch, we both gain").
+- Introduce normal profit in S05, before S06 relies on it.
+- A slice sells for Rs 40 to 50 (S02, S06) but a whole pizza for Rs 45 (S05). Use one unit.
 
 ## 4. Numbers and answer keys
 
-I checked every number in these: the pizza utility table, the class survey and its surplus (280), the mango market, the cooks table and the averages, the cricket run rates, the cost table, the rainy-day results, monopoly revenue and profit (150/160/150), the deadweight loss (60), both bundle tables, the mixed bundle (160/240/260), all game payoffs, the p = 1/2 threshold (also correct under tit-for-tat), the pond (200 to 300 range) and Spence (2.5 to 5). All arithmetic is correct. Issues:
+Verified correct: pizza utility, survey surplus (280), mango market, cooks and averages, run rates, cost table, rainy day, monopoly profit (150/160/150), deadweight loss (60), bundles, mixed bundle (160/240/260), all payoffs, p = 1/2 (also holds under tit-for-tat), pond (200 to 300), Spence (2.5 to 5). Issues:
 
-- S02: at Rs 40, slice 6 is worth exactly 40, so the buyer is indifferent. Answer "5 (or 6)" or change slice 6 to 38.
-- S05 rainy day: if the stall can sell any number at Rs 45, then because the extra cost from 20 to 30 pizzas is only Rs 40, it should make 30 and lose only Rs 50. Say "only 20 customers come".
-- S07: the Say text "Rs 280 minus cost 4 x 30 = Rs 120, so profit is Rs 160" reads as if 280 minus 120 equals 120. Also, the continuous triangle in the graph would give 80, not 60. The slide should note that it counts whole units.
-- S08 park: at Rs 20 per ride, ride 5 (worth 20) is a tie, and with a Rs 200 entry fee Asha is exactly indifferent about going at all.
-- S08 mixed bundle: Persons 1 and 4 are indifferent between the single item and the combo. Keep "about".
+- S02: at Rs 40, slice 6 (worth 40) is a tie. Change it to 38.
+- S05 rainy day: at Rs 45 with extra cost Rs 40 from 20 to 30 pizzas, it should make 30 (loss Rs 50). Say "only 20 customers come".
+- S07: "Rs 280 minus cost 4 x 30 = Rs 120, so profit is Rs 160" reads as 280 minus 120 = 120. The graph's triangle would give 80, not 60; note that we count whole units.
+- S08 park: ride 5 (worth 20) ties at Rs 20, and at a Rs 200 fee Asha is indifferent about entering.
 
 ## 5. Top 12 edits
 
-1. **S03, Supply cannot grow forever.** Problem: "flattens". Replace with: "Every seller has a limit. At full capacity, the supply line stands straight up: a higher price cannot squeeze out more."
-2. **S03, A secret for sellers.** Problem: overgeneral. Replace the first bullet with: "A seller with no close rivals: if buyers do not care about its price, it is probably charging too little." Takeaway: "Sellers with power raise prices until buyers start to care."
+1. **S03, Supply cannot grow forever.** Replace with: "Every seller has a limit. At full capacity, the supply line stands straight up: a higher price cannot squeeze out more."
+2. **S03, A secret for sellers.** Replace the first bullet with: "A seller with no close rivals: if buyers do not care about its price, it is probably charging too little." Takeaway: "Sellers with power raise prices until buyers start to care."
 3. **S03, network effects.** Replace with: "Once all your friends are on one app, switching alone is hard. So one user may put up with a higher price."
 4. **S05, Cost per pizza: falls, then rises.** Add a bullet: "This rise happens because our oven is fixed. With more ovens (the long run), big can be cheaper: next slides."
 5. **S05, Real cost of anything.** Add: "An owner's own time is a cost too. Earning just enough to pay for it is called normal profit."
