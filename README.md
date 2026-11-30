@@ -6,6 +6,9 @@ A 12-session course (about 50 minutes each), adapted, with permission, from the 
 | File | For |
 |---|---|
 | `decks/S01_...pptx` to `S12_...pptx` | One deck per session, with speaker notes on every slide |
+| `slideshows/*.ppsx` | The same decks, set to open straight into slide show (double-click to present) |
+| `pdf/*.pdf` | Every deck as PDF, for viewing on phones, tablets or any computer |
+| `Money_Choices_Markets_View_Pack.zip` | All of the above in one download |
 | `Money_Choices_Markets_ALL_SESSIONS.pptx` | All 145 slides in one file |
 | `handouts/S01_handout.docx` to `S12_handout.docx` | Student handouts: goals, key words (with Hindi), ideas, examples, common mistakes, practice questions and answers |
 | `Teacher_Guide.docx` | Minute-by-minute plans, wrong ideas to expect, paper versions of activities, answer keys |

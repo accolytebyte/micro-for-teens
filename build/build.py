@@ -222,24 +222,55 @@ def build_slide(prs, sess, s, idx, total):
     slide.notes_slide.notes_text_frame.text = notes_text(s)
 
 
-def new_prs():
+def new_prs(title="Money, Choices and Markets"):
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(W), Inches(H)
+    cp = prs.core_properties
+    cp.title = title
+    cp.author = "Money, Choices and Markets course"
+    cp.subject = "Microeconomics for ages 13 to 15"
+    cp.comments = CREDIT
+    cp.keywords = "economics; microeconomics; teenagers"
     return prs
 
 
+def safe_name(sess):
+    """File name that works on Windows, Mac, phones and email: letters, digits, underscores only."""
+    words = re.sub(r"[^A-Za-z0-9 ]+", " ", sess["title"].split(":")[0].replace("'", "")).split()
+    return f"{sess['code']}_" + "_".join(words)
+
+
+def save_show(prs_path, show_path):
+    """Copy a .pptx to .ppsx (opens straight into slide show) by changing the main content type."""
+    import zipfile
+    main_pptx = "application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"
+    main_ppsx = "application/vnd.openxmlformats-officedocument.presentationml.slideshow.main+xml"
+    with zipfile.ZipFile(prs_path) as zin, zipfile.ZipFile(show_path, "w", zipfile.ZIP_DEFLATED) as zout:
+        for item in zin.infolist():
+            data = zin.read(item.filename)
+            if item.filename == "[Content_Types].xml":
+                data = data.replace(main_pptx.encode(), main_ppsx.encode())
+            zout.writestr(item, data)
+
+
 def build_decks(sessions):
-    DIST.mkdir(exist_ok=True)
-    combined = new_prs()
+    decks, shows = DIST / "decks", DIST / "slideshows"
+    for folder in (decks, shows):
+        folder.mkdir(parents=True, exist_ok=True)
+        for old in list(folder.glob("*.pptx")) + list(folder.glob("*.ppsx")):
+            old.unlink()
+    combined = new_prs("Money, Choices and Markets: all 12 sessions")
     for sess in sessions:
-        prs = new_prs()
+        prs = new_prs(f"{sess['code']}: {sess['title']}")
         n = len(sess["slides"])
         for i, s in enumerate(sess["slides"], 1):
             build_slide(prs, sess, s, i, n)
             build_slide(combined, sess, s, i, n)
-        name = f"{sess['code']}_{sess['title'].split(':')[0].replace(' ', '_')}.pptx"
-        prs.save(DIST / "decks" / name)
+        name = safe_name(sess)
+        prs.save(decks / f"{name}.pptx")
+        save_show(decks / f"{name}.pptx", shows / f"{name}.ppsx")
     combined.save(DIST / "Money_Choices_Markets_ALL_SESSIONS.pptx")
+    save_show(DIST / "Money_Choices_Markets_ALL_SESSIONS.pptx", shows / "Money_Choices_Markets_ALL_SESSIONS.ppsx")
 
 
 # ---------------- Word documents ----------------
