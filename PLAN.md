@@ -24,11 +24,11 @@ Goal: a teen version that follows the **same general flow** but uses **simpler E
 | One name per idea | Each concept has one main term. A plain-language explanation sits beside it, never a second name |
 
 ## 1. Decisions (defaults; the user can change them)
-- Audience: ages 13 to 17. Core path aimed at age 14. "Level up" slides for 16 to 17.
+- Audience: ages 13 to 15 (confirmed by the user). Core path aimed at age 14. "Level up" slides are optional challenges for keen students.
 - Examples: India first (Rs, local foods, cricket, Indian Railways), with global examples alongside. Currency note on the first slide: "Rs = Indian rupees. Rs 100 is about the price of a cheap meal."
 - Format: .pptx with speaker notes, plus a handout (.docx) per unit. Teacher-led first, usable for self-study.
 - Time: 12 sessions of 50 minutes.
-- Attribution: title slide and README credit "Adapted from the microeconomics course by Prof. Vishy Pingali, IIM Ahmedabad". Get permission before sharing publicly.
+- Attribution: title slide and README credit "Adapted, with permission, from the microeconomics course by Prof. Vishy Pingali, IIM Ahmedabad". Permission confirmed by the user.
 
 ## 2. Design rules
 1. **Simple English.** Grade 7 reading level or lower. Sentences under 20 words. Active voice. Easy to read aloud.
