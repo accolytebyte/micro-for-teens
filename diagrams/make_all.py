@@ -69,7 +69,7 @@ def shift_vs_move():
 # 3. Pizza satisfaction points chart
 def mu_chart():
     f, ax = fig()
-    mu = [100, 90, 70, 60, 45, 40, 25, 10, -10]
+    mu = [100, 90, 70, 60, 45, 38, 25, 10, -10]
     colors = [TEAL if m >= 50 else (ORANGE if m >= 0 else PURPLE) for m in mu]
     ax.bar(range(1, 10), mu, color=colors)
     ax.axhline(50, color=NAVY, ls="--", lw=2)
