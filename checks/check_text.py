@@ -62,6 +62,25 @@ for sess in load_all(Path(__file__).resolve().parent.parent / "content"):
     if grade > MAX_GRADE:
         fails.append(f"{code}: reading grade {grade:.1f} > {MAX_GRADE}")
 
+# Content-wide rules from the deck review
+BANNED = ["original course", "loot box", "fantasy", "betting", "teacher who wrote", "\u2014",
+          "furthermore", "moreover", "delve", "crucial", "game-changer"]
+root = Path(__file__).resolve().parent.parent / "content"
+gloss = (root / "glossary.md").read_text(encoding="utf-8").lower()
+for f in sorted(root.glob("s*.md")):
+    txt = f.read_text(encoding="utf-8")
+    low = txt.lower()
+    for w in BANNED:
+        if w in low:
+            fails.append(f"{f.name}: banned term '{w}'")
+    for line in txt.splitlines():
+        if line.startswith("KeyWord:"):
+            term = line.split(":", 1)[1].split("|")[0].strip().lower()
+            if f"| {term} |" not in gloss:
+                fails.append(f"{f.name}: KeyWord '{term}' has no Hindi row in glossary.md")
+        if line.startswith(("Title:", "- ")) and line.count("!") > 0:
+            report.append(f"note {f.name}: exclamation on slide: {line[:60]}")
+
 print("\n".join(report))
 if fails:
     print("\nFAILURES:")

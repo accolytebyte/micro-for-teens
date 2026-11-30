@@ -54,3 +54,16 @@ Rows with an empty Meaning take their meaning from the slide's KeyWord box.
 | MSP | Minimum Support Price: a price at which the government promises to buy certain crops | न्यूनतम समर्थन मूल्य (nyuntam samarthan moolya) | S06 |
 | Market failure | When a free market gives a result that is not best for everyone | बाज़ार विफलता (bazaar vifalta) | S10 |
 | Warranty | A seller's promise to repair or replace a faulty product | वारंटी (warranty) | S11 |
+| Factors of production | | उत्पादन के साधन (utpadan ke sadhan) | |
+| Shift | | वक्र का खिसकना (vakra ka khisakna) | |
+| Public good | | सार्वजनिक वस्तु (sarvajanik vastu) | |
+| Normal profit | Earning just enough to pay for the owner's own time and money | सामान्य लाभ (samanya laabh) | S05 |
+| Subsidy | Money the government pays to make something cheaper | सब्सिडी, अनुदान (anudan) | S10 |
+| Merit good | Something good for people that they use too little of if left to the market, like vaccines and schooling | गुणकारी वस्तु (gunkari vastu) | S10 |
+| Excess demand | When buyers want more than sellers offer at that price (a shortage) | अधिक माँग (adhik maang) | S03 |
+| Excess supply | When sellers offer more than buyers want at that price (a pile-up) | अधिक आपूर्ति (adhik aapoorti) | S03 |
+| Maximum price | A price set by the government that sellers cannot charge above | अधिकतम मूल्य (adhiktam moolya) | S06 |
+| Minimum price | A price set by the government that sellers cannot charge below | न्यूनतम मूल्य (nyuntam moolya) | S06 |
+| Extension of demand | Buying more because the price fell: a slide along the demand line | माँग का विस्तार (maang ka vistaar) | S02 |
+| Price elasticity of supply | How quickly the amount offered changes when the price changes | आपूर्ति की कीमत लोच (aapoorti ki keemat loch) | S03 |
+| Economic profit | Profit above normal profit: the extra that attracts new sellers | आर्थिक लाभ (aarthik laabh) | S05 |

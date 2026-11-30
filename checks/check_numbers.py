@@ -38,6 +38,7 @@ check(all(a > b for a, b in zip(mu, mu[1:])), "pizza: extra points strictly fall
 check(all(abs(sum(mu[:i + 1]) - tot[i]) < 1e-9 for i in range(len(mu))), "pizza: totals = running sum")
 check(sum(m > 50 for m in mu) == 4 and sum(m > 40 for m in mu) == 5, "pizza: buy 4 at Rs 50, 5 at Rs 40")
 check(mu[-1] < 0 and tot.index(max(tot)) == 7, "pizza: slice 9 negative, total peaks at slice 8")
+check(all(m not in (50, 40, 30) for m in mu), "pizza: no slice value ties a quoted price")
 
 # S03 mango market: demand falls, supply rises, meet at Rs 40; gaps 45 and 60
 m = T["mango_market"]
@@ -84,10 +85,13 @@ check((60 - 30) + (50 - 30) + (40 - 30) == 60, "monopoly: lost value Rs 60")
 # S08 two-part price
 vals = col(T["park"], 1)
 plan_a = 3 * 60 - 3 * 20
-rides_b = sum(v >= 20 for v in vals[:4])
-plan_b = sum(vals[:4]) - 4 * 20
-check(sum(v >= 60 for v in vals) == 3 and plan_a == 120, "park: plan A earns 120")
-check(rides_b == 4 and plan_b == 200 and plan_b > plan_a, "park: plan B earns 200")
+rides_b = sum(v > 20 for v in vals)          # strictly worth more than the ride price: no ties
+fee = 195
+asha_gain = sum(vals[:rides_b]) - 20 * rides_b - fee
+plan_b = fee + 20 * rides_b - 20 * rides_b
+check(sum(v >= 60 for v in vals) == 3 and plan_a == 120, "park: plan A profit 120")
+check(all(v != 20 and v != 60 for v in vals), "park: no ride value ties a price")
+check(rides_b == 4 and asha_gain == 10 and plan_b == 195 > plan_a, "park: plan B profit 195, Asha still gains 10")
 
 
 def best_separate(t, cost=(0, 0)):
@@ -107,8 +111,15 @@ bund = max(b * sum(sum(r) >= b for r in v) for b in [sum(r) for r in v])
 check(sep == 420 and bund == 420, "bundle fails: 420 vs 420")
 sep, v = best_separate(T["mixed_bundle"], cost=(25, 15))
 pure = 4 * (100 - 40)
-mixed = (90 - 25) + (90 - 15) + 2 * (100 - 40)
-check(sep == 160 and pure == 240 and mixed == 260, "mixed bundle: 160 < 240 < 260")
+# buyers pick the option with the largest (value - price) >= 0; burger 89, fries 89, combo 100
+opts = {"burger": (89, 25), "fries": (89, 15), "combo": (100, 40)}
+mixed = 0
+for b, fr in v:
+    worth = {"burger": b, "fries": fr, "combo": b + fr}
+    best = max(opts, key=lambda k: worth[k] - opts[k][0])
+    if worth[best] - opts[best][0] >= 0:
+        mixed += opts[best][0] - opts[best][1]
+check(sep == 160 and pure == 240 and mixed == 258, "mixed bundle: 160 < 240 < 258")
 
 # S09 games: dominant strategies and prisoners' dilemma
 g = {"AA": (2, 2), "AB": (4, 1), "BA": (1, 4), "BB": (3, 3)}
@@ -119,6 +130,7 @@ check(ca[0][0] > ca[1][0] and ca[0][2] > ca[1][2] and ca[1][2] > ca[0][0], "cola
 co = [[num(x) for x in re.findall(r"\d+", r[1] + " " + r[2])] for r in T["console"][1:]]
 check(co[1][0] > co[0][0] and co[1][2] > co[0][2], "console: Sony low dominant")
 check(co[0][3] > co[0][1] and co[1][3] > co[1][1], "console: Microsoft low dominant")
+check(co[1][2] + co[1][3] < co[0][0] + co[0][1], "console: both low is worse than both high")
 
 # S10 pond
 pond = T["pond"]
@@ -129,7 +141,8 @@ check(500 - (400 - 200) == 300 > 200, "pond: village pays up to 300 > filter cos
 
 # S11 signal range
 check(40000 * 2.5 == 100000 and 20000 * 5 == 100000, "signal: separating range 2.5 to 5 years")
-check(0.5 * 10000 + 0.5 * 4000 == 7000, "lemons: average phone worth 7000")
+check(0.5 * 10000 + 0.5 * 4000 == 7000, "lemons: average phone worth 7000 to buyers")
+check(9000 > 7000 > 3000 and 10000 > 9000 and 4000 > 3000, "lemons: buyers value phones above sellers; good sellers exit at 7000")
 
 print()
 if fails:

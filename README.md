@@ -6,10 +6,11 @@ A 12-session course (about 50 minutes each), adapted, with permission, from the 
 | File | For |
 |---|---|
 | `decks/S01_...pptx` to `S12_...pptx` | One deck per session, with speaker notes on every slide |
-| `Money_Choices_Markets_ALL_SESSIONS.pptx` | All 144 slides in one file |
+| `Money_Choices_Markets_ALL_SESSIONS.pptx` | All 145 slides in one file |
 | `handouts/S01_handout.docx` to `S12_handout.docx` | Student handouts: goals, key words (with Hindi), ideas, examples, common mistakes, practice questions and answers |
 | `Teacher_Guide.docx` | Minute-by-minute plans, wrong ideas to expect, paper versions of activities, answer keys |
-| `Glossary.docx` / `Glossary.md` | 51 terms in plain English, with Hindi words |
+| `Glossary.docx` / `Glossary.md` | 64 terms in plain English, with Hindi words |
+| `IGCSE_Bridge.docx` / `.md` | Links each session to Cambridge IGCSE 0455 / O Level 2281, with the extra topics and exam-style questions |
 
 ## Sessions
 1. Welcome to Economics (and how to read a graph)
@@ -42,3 +43,8 @@ Run everything with `./make.sh` (add `--render` for PNGs). Requires `python-pptx
 - `source/`: analysis notes on the original 114-slide deck
 - `PLAN_v1.md`, `PLAN.md`: first plan and the plan revised after review
 - `council/`: the LLM Council review (HTML report and transcript)
+
+## Review (November 2026)
+- `review/`: reviews by a 13-year-old student persona, a microeconomics professor and a Cambridge IGCSE teacher, the council brief, and `EDIT_LOG.md` (what changed)
+- `reports/Teen economics deck resonance.md`: research report on Cambridge expectations, teen pedagogy and current examples, with `research_notes/`
+- `council/review2/`: council transcript and verdict on which edits to make

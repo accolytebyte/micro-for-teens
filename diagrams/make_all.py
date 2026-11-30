@@ -55,8 +55,11 @@ def shift_vs_move():
         ax.set_ylim(0, 10)
         ax.set_xticks([])
         ax.set_yticks([])
-        axes_pq(ax, "Quantity", "Price")
+        axes_pq(ax, "Quantity (Q)", "Price (P)")
     a1.plot([1, 9], [9, 1], color=TEAL, lw=3)
+    a1.text(9.1, 1.2, "D", fontsize=16, color=NAVY, weight="bold")
+    a2.text(7.1, 1.2, "D1", fontsize=16, color=NAVY, weight="bold")
+    a2.text(9.1, 3.2, "D2", fontsize=16, color=PURPLE, weight="bold")
     a1.annotate("", xy=(6.5, 3.5), xytext=(3.5, 6.5), arrowprops=dict(arrowstyle="->", color=ORANGE, lw=3))
     a1.set_title("Price changes:\nslide ALONG the line", fontsize=13, color=NAVY)
     a2.plot([1, 7], [7, 1], color=TEAL, lw=3)
@@ -106,15 +109,16 @@ MANGO = [(20, 90, 30), (40, 60, 60), (60, 40, 85), (80, 25, 100)]
 def market():
     f, ax = fig()
     p = [m[0] for m in MANGO]
-    ax.plot([m[1] for m in MANGO], p, "o-", color=TEAL, lw=3, label="Buyers (demand)")
-    ax.plot([m[2] for m in MANGO], p, "o-", color=ORANGE, lw=3, label="Sellers (supply)")
+    ax.plot([m[1] for m in MANGO], p, "o-", color=TEAL, lw=3)
+    ax.plot([m[2] for m in MANGO], p, "s--", color=ORANGE, lw=3)
+    ax.text(92, 15, "D", fontsize=16, color=NAVY, weight="bold")
+    ax.text(102, 82, "S", fontsize=16, color=NAVY, weight="bold")
     ax.plot(60, 40, "o", ms=16, mfc="none", mec=NAVY, mew=3)
     ax.annotate("Market price\nRs 40, 60 kg", (60, 40), xytext=(4, 8), fontsize=13, color=NAVY,
                 arrowprops=dict(arrowstyle="->", color=NAVY))
     ax.set_xlim(0, 110)
     ax.set_ylim(0, 95)
-    axes_pq(ax, "Mangoes (kg)", "Price per kg (Rs)")
-    ax.legend(loc="upper right", fontsize=12, frameon=False)
+    axes_pq(ax, "Quantity of mangoes (kg)", "Price per kg (Rs)")
     save(f, "market")
 
 
@@ -122,9 +126,12 @@ def supply_curve():
     f, ax = fig()
     p = [m[0] for m in MANGO]
     ax.plot([m[2] for m in MANGO], p, "o-", color=ORANGE, lw=3)
+    ax.plot([100, 100], [80, 95], color=ORANGE, lw=3, ls="--")
+    ax.text(97, 88, "Full capacity:\nline stands up", ha="right", color=NAVY, fontsize=12)
+    ax.text(103, 70, "S", fontsize=16, color=NAVY, weight="bold")
     ax.set_xlim(0, 110)
-    ax.set_ylim(0, 95)
-    axes_pq(ax, "Mangoes offered (kg)", "Price per kg (Rs)")
+    ax.set_ylim(0, 100)
+    axes_pq(ax, "Quantity offered (kg)", "Price per kg (Rs)")
     ax.set_title("Higher price: sellers offer more", fontsize=13, color=NAVY)
     save(f, "supply_curve")
 
@@ -132,16 +139,17 @@ def supply_curve():
 def shortage_surplus():
     f, ax = fig()
     p = [m[0] for m in MANGO]
-    ax.plot([m[1] for m in MANGO], p, "-", color=TEAL, lw=3, label="Demand")
-    ax.plot([m[2] for m in MANGO], p, "-", color=ORANGE, lw=3, label="Supply")
+    ax.plot([m[1] for m in MANGO], p, "-", color=TEAL, lw=3)
+    ax.plot([m[2] for m in MANGO], p, "--", color=ORANGE, lw=3)
+    ax.text(92, 15, "D", fontsize=16, color=NAVY, weight="bold")
+    ax.text(102, 82, "S", fontsize=16, color=NAVY, weight="bold")
     ax.hlines(60, 40, 85, color=PURPLE, lw=5)
-    ax.text(62, 64, "Too much left over", color=PURPLE, fontsize=13, ha="center")
+    ax.text(62, 64, "Excess supply (45 kg)", color=PURPLE, fontsize=13, ha="center")
     ax.hlines(20, 30, 90, color=NAVY, lw=5)
-    ax.text(60, 12, "Not enough to go round", color=NAVY, fontsize=13, ha="center")
+    ax.text(60, 10, "Excess demand (60 kg)", color=NAVY, fontsize=13, ha="center")
     ax.set_xlim(0, 110)
     ax.set_ylim(0, 95)
-    axes_pq(ax, "Mangoes (kg)", "Price per kg (Rs)")
-    ax.legend(loc="upper right", fontsize=12, frameon=False)
+    axes_pq(ax, "Quantity of mangoes (kg)", "Price per kg (Rs)")
     save(f, "shortage_surplus")
 
 
@@ -187,21 +195,21 @@ def avg_cost():
         ax.annotate(f"Rs {a:.0f}", (x, a), textcoords="offset points", xytext=(0, 10), ha="center", color=NAVY)
     ax.set_xlim(0, 45)
     ax.set_ylim(0, 85)
-    ax.set_xlabel("Pizzas made in a day")
-    ax.set_ylabel("Cost per pizza (Rs)")
-    ax.set_title("Cost per pizza falls, then rises", fontsize=13, color=NAVY)
+    ax.set_xlabel("Slices made in a day")
+    ax.set_ylabel("Cost per slice (Rs)")
+    ax.set_title("Cost per slice falls, then rises", fontsize=13, color=NAVY)
     save(f, "avg_cost")
 
 
 # 9. Consumer and producer surplus
 def surplus():
     f, ax = fig()
-    ax.plot([0, 10], [10, 0], color=TEAL, lw=3, label="Demand (what buyers will pay)")
-    ax.plot([0, 10], [0, 10], color=ORANGE, lw=3, label="Supply (sellers' cost)")
+    ax.plot([0, 10], [10, 0], color=TEAL, lw=3, label="D: what buyers will pay")
+    ax.plot([0, 10], [0, 10], color=ORANGE, lw=3, label="S: sellers' cost", ls="--")
     ax.fill([0, 5, 0], [10, 5, 5], color=TEAL, alpha=0.3)
     ax.fill([0, 5, 0], [0, 5, 5], color=ORANGE, alpha=0.3)
-    ax.text(1.2, 6.2, "Buyers'\nextra value", color=NAVY, fontsize=13)
-    ax.text(1.2, 3.0, "Sellers'\nextra gain", color=NAVY, fontsize=13)
+    ax.text(1.2, 6.2, "Buyers'\nbargain", color=NAVY, fontsize=13)
+    ax.text(1.2, 3.0, "Sellers'\ngain", color=NAVY, fontsize=13)
     ax.hlines(5, 0, 5, color=NAVY, ls="--")
     ax.set_xlim(0, 10)
     ax.set_ylim(0, 10.5)
@@ -216,10 +224,12 @@ def surplus():
 # 10. Price cap and price floor
 def cap_floor():
     f, (a1, a2) = plt.subplots(1, 2, figsize=(9, 4.4), dpi=150)
-    for ax, line, title, col in ((a1, 3, "Price CAP (too low):\nshortage", NAVY), (a2, 7, "Price FLOOR (too high):\nleft over", PURPLE)):
+    for ax, line, title, col in ((a1, 3, "Maximum price (too low):\nexcess demand", NAVY), (a2, 7, "Minimum price (too high):\nexcess supply", PURPLE)):
         ax.plot([1, 9], [9, 1], color=TEAL, lw=3)
-        ax.plot([1, 9], [1, 9], color=ORANGE, lw=3)
-        ax.axhline(line, color=col, lw=3, ls="--")
+        ax.plot([1, 9], [1, 9], color=ORANGE, lw=3, ls="--")
+        ax.text(9.1, 0.8, "D", fontsize=15, color=NAVY, weight="bold")
+        ax.text(9.1, 9.0, "S", fontsize=15, color=NAVY, weight="bold")
+        ax.axhline(line, color=col, lw=2, ls=":")
         lo, hi = (line, 10 - line)
         ax.hlines(line, min(lo, hi), max(lo, hi), color=col, lw=7)
         ax.set_title(title, fontsize=13, color=NAVY)
@@ -227,8 +237,32 @@ def cap_floor():
         ax.set_ylim(0, 10)
         ax.set_xticks([])
         ax.set_yticks([])
-        axes_pq(ax, "Quantity", "Price")
+        axes_pq(ax, "Quantity (Q)", "Price (P)")
     save(f, "cap_floor")
+
+
+# 10b. Labelled supply shift (onions after a poor monsoon), drawn the exam way
+def supply_shift():
+    f, ax = fig()
+    ax.plot([1, 9], [9, 1], color=TEAL, lw=3)
+    ax.plot([1, 9], [1, 9], color=ORANGE, lw=3)
+    ax.plot([0, 7], [2, 9], color=PURPLE, lw=3, ls="--")
+    ax.text(9.1, 0.8, "D", fontsize=16, color=NAVY, weight="bold")
+    ax.text(9.1, 9.0, "S1", fontsize=16, color=NAVY, weight="bold")
+    ax.text(7.1, 9.0, "S2", fontsize=16, color=PURPLE, weight="bold")
+    ax.annotate("", xy=(5.6, 7.6), xytext=(7.2, 7.2), arrowprops=dict(arrowstyle="->", color=NAVY, lw=2.5))
+    for q, pr in ((5, 5), (4, 6)):
+        ax.plot([0, q], [pr, pr], color=GREY, ls=":", lw=1.5)
+        ax.plot([q, q], [0, pr], color=GREY, ls=":", lw=1.5)
+    ax.set_xticks([4, 5])
+    ax.set_xticklabels(["Q2", "Q1"])
+    ax.set_yticks([5, 6])
+    ax.set_yticklabels(["P1", "P2"])
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 10)
+    axes_pq(ax, "Quantity of onions (Q)", "Price (P)")
+    ax.set_title("Poor monsoon: supply decreases", fontsize=13, color=NAVY)
+    save(f, "supply_shift")
 
 
 # 11. Monopoly vs competition (table numbers from S07)
@@ -299,6 +333,6 @@ def prius():
 
 if __name__ == "__main__":
     for fn in (graph_basics, shift_vs_move, mu_chart, demand_survey, market, supply_curve, shortage_surplus,
-               sensitivity, production, avg_cost, surplus, cap_floor, monopoly, side_effect, lemons, prius):
+               sensitivity, production, avg_cost, surplus, cap_floor, supply_shift, monopoly, side_effect, lemons, prius):
         fn()
     print("diagrams:", len(list(OUT.glob("*.png"))))

@@ -297,7 +297,7 @@ def build_handouts(sessions):
                 p = d.add_paragraph()
                 p.add_run("More examples: ").bold = True
                 p.add_run(n["More"])
-            if n.get("Takeaway"):
+            if n.get("Takeaway") and s["type"] in ("concept", "levelup", "puzzle"):
                 p = d.add_paragraph()
                 r = p.add_run("Remember: " + n["Takeaway"])
                 r.bold = True
@@ -426,6 +426,46 @@ def build_glossary(sessions):
     return len(items)
 
 
+def build_bridge():
+    """Convert content/bridge.md (headings, bullets, tables, paragraphs) to dist/IGCSE_Bridge.docx."""
+    src = (ROOT / "content" / "bridge.md").read_text(encoding="utf-8").splitlines()
+    d = Document()
+    d.styles["Normal"].font.name = FONT
+    d.styles["Normal"].font.size = DPt(11)
+    rows = []
+
+    def flush_table():
+        cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows
+                 if not set(r.replace("|", "").strip()) <= set("-: ")]
+        t = d.add_table(rows=len(cells), cols=len(cells[0]))
+        t.style = "Light Grid Accent 1"
+        for i, r in enumerate(cells):
+            for j, c in enumerate(r):
+                t.cell(i, j).text = c
+        rows.clear()
+
+    for line in src:
+        if line.startswith("|"):
+            rows.append(line)
+            continue
+        if rows:
+            flush_table()
+        if line.startswith("# "):
+            d.add_heading(line[2:], 0)
+        elif line.startswith("### "):
+            d.add_heading(line[4:], 2)
+        elif line.startswith("## "):
+            d.add_heading(line[3:], 1)
+        elif line.startswith("- "):
+            d.add_paragraph(line[2:], style="List Bullet")
+        elif line.strip():
+            d.add_paragraph(line)
+    if rows:
+        flush_table()
+    d.save(DIST / "IGCSE_Bridge.docx")
+    (DIST / "IGCSE_Bridge.md").write_text("\n".join(src) + "\n", encoding="utf-8")
+
+
 def main():
     sessions = load_all(ROOT / "content")
     add_hindi(sessions)
@@ -434,6 +474,7 @@ def main():
     build_handouts(sessions)
     build_teacher_guide(sessions)
     n = build_glossary(sessions)
+    build_bridge()
     slides = sum(len(s["slides"]) for s in sessions)
     print(f"Built {len(sessions)} sessions, {slides} slides, {n} glossary terms.")
     for w in WARNINGS:
