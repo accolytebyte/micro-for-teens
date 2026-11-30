@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Council Report: Teen Micro Plan</title>
+<style>
+:root{--bg:#fff;--fg:#1d1d1f;--mut:#5f6368;--bd:#e3e3e6;--card:#fafafa;--ag:#1a7f4b;--cl:#b3541e;--bs:#3c5bd6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16171a;--fg:#ececef;--mut:#a0a3aa;--bd:#2c2e33;--card:#1d1f23;--ag:#4fc48a;--cl:#f0995e;--bs:#8ea2ff}}
+:root[data-theme="dark"]{--bg:#16171a;--fg:#ececef;--mut:#a0a3aa;--bd:#2c2e33;--card:#1d1f23;--ag:#4fc48a;--cl:#f0995e;--bs:#8ea2ff}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;margin:0;padding:24px 16px}
+main{max-width:860px;margin:0 auto}h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:28px 0 8px}
+.mut{color:var(--mut)}.box{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:14px 16px;margin:10px 0}
+.verdict{border-left:4px solid var(--bs)}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--card)}
+.y{color:var(--ag);font-weight:600}.n{color:var(--cl);font-weight:600}.p{color:var(--mut)}
+details{border:1px solid var(--bd);border-radius:8px;margin:8px 0;padding:8px 12px}summary{cursor:pointer;font-weight:600}
+.tbl{overflow-x:auto}footer{margin-top:32px;font-size:13px}
+</style></head><body><main>
+<h1>LLM Council: Teen Microeconomics Plan v1</h1>
+<p class="mut">Question: how should the plan to turn Vishy Pingali's 114-slide IIMA MBA microeconomics deck into a teen (13-17) version be improved, keeping the same flow with simpler English, more examples and more explanation?</p>
+
+<h2>Chairman's verdict</h2>
+<div class="box verdict">
+<p><b>Recommendation.</b> Rewrite as v2. Keep the original order of ideas, the four puzzles and the peacock thread. Split Unit 1 into "Wants and Demand" and "Supply and Price". Give every unit a minute budget, 3 "I can" statements and a list of likely wrong ideas. Put one anchor example on each slide and two or more in the notes and handout. Use Our Pizza Stall as the thread through the units. Use phone-economy items as extra examples only. Set defaults for the open questions, adopt the build pipeline (source map, schema, automated checks, number checks, PNG render, designed template), build Units 0 and 1, then test with 3 to 5 real teens.</p>
+<p><b>One thing first.</b> Write the minute-by-minute budget for Unit 1.</p>
+</div>
+
+<h2>Where the advisors aligned</h2>
+<div class="tbl"><table>
+<tr><th>Theme</th><th>Contrarian</th><th>First Princ.</th><th>Expansionist</th><th>Outsider</th><th>Executor</th></tr>
+<tr><td>Plan is overloaded; split Unit 1</td><td class="y">Yes</td><td class="y">Yes</td><td class="p">-</td><td class="y">Yes</td><td class="p">-</td></tr>
+<tr><td>Plan misconceptions per concept</td><td class="y">Yes</td><td class="y">Yes</td><td class="p">-</td><td class="y">Yes</td><td class="p">-</td></tr>
+<tr><td>Pilot with real teens</td><td class="y">Yes</td><td class="y">Yes</td><td class="p">-</td><td class="y">Yes</td><td class="n">Self-check</td></tr>
+<tr><td>Three examples on every slide</td><td class="n">Move to notes</td><td class="n">One anchor + contrast</td><td class="y">More, reuse data</td><td class="p">-</td><td class="p">-</td></tr>
+<tr><td>Pizza Stall through every unit</td><td class="p">-</td><td class="y">Yes</td><td class="y">Yes</td><td class="p">-</td><td class="p">-</td></tr>
+<tr><td>Commit a source map; self-contained plan</td><td class="p">-</td><td class="p">-</td><td class="p">-</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+<tr><td>Expand scope (new unit, translations, syllabi)</td><td class="n">No</td><td class="n">No</td><td class="y">Yes</td><td class="p">-</td><td class="n">No</td></tr>
+</table></div>
+
+<h2>Blind spots caught in peer review</h2>
+<div class="box"><ul>
+<li>Accuracy after simplifying ("price = cost of one more cup" holds only under perfect competition).</li>
+<li>A script that recomputes every number table.</li>
+<li>Teach graph reading before the first demand curve.</li>
+<li>Students learning in a second language, classes of 40 to 60, no projector.</li>
+<li>Material for students studying alone; tone that works for 17-year-olds.</li>
+<li>Sources for claims about real companies; credit to Pingali and IIMA.</li>
+</ul></div>
+
+<h2>Advisor responses</h2>
+<details><summary>The Contrarian</summary><p>The plan counts slides when it should count minutes. Unit 1 cannot fit in one session, and the grade game alone takes 20 minutes. "Three examples per concept" clashes with "three bullets per slide". 13 and 17 year olds are two different audiences. Sensitive spots: parents' choices, real marks, political topics, examples built on paid activities. Also missing: permission, image licensing, spaced review. Design the template first.</p></details>
+<details><summary>The First Principles Thinker</summary><p>There are no learning outcomes. Add "I can" statements and real misconceptions. Tell each unit from the teen's seat. Cut Unit 4. Use one anchor example plus one contrast. Activities are the course and slides are props. Aim for about 90 slides. Test transfer to new situations, not recall.</p></details>
+<details><summary>The Expansionist</summary><p>Make the Pizza Stall the backbone of every unit and run a real stall at the school fest. Reuse the class survey data. Add the economy teens live in (loot boxes, subscriptions, "free" apps). Publish in several formats. Map to school syllabi. Add pre and post tests and AI tutor prompts.</p></details>
+<details><summary>The Outsider</summary><p>The plan depends on memory files, so add a summary of each original story. Each puzzle must break something students expect. Warn about counter-intuitive ideas. Use one name per idea. Remove hidden jargon. Split Unit 1. Give teachers a one-line takeaway per slide.</p></details>
+<details><summary>The Executor</summary><p>Commit the source map. Set defaults for the open questions. Define the markdown schema. Add automated checks (reading level, bullet limits, notes present, PNG render). Generate everything from one source. List the diagrams. Commit after each unit.</p></details>
+<details><summary>Peer review highlights</summary><p>Three of five reviewers ranked the Contrarian strongest. The other two picked the Executor (fastest to build) and the First Principles Thinker (learner focus). All five named the Expansionist as the biggest blind spot because it adds scope to an overloaded plan and breaks "same flow". Gaps found across all responses: accuracy after simplifying, number checks, graph literacy, students learning in a second language and large classes, a self-study layer, and tone.</p></details>
+
+<footer class="mut">Generated 2026-11-30. Council reviewed PLAN.md v1 for the micro-for-teens project. Full transcript: council-transcript-2026-11-30.md</footer>
+</main></body></html>
